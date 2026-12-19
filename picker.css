@@ -1,0 +1,79 @@
+/* Extra styles for the season picker and the new race states.
+   Loaded after style.css, so it only adds things. */
+
+.picker { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; opacity: .95; }
+.picker select {
+  font: inherit; font-weight: 600; color: inherit; background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .25); border-radius: 8px; padding: 6px 10px; max-width: 70vw;
+}
+.picker select option { color: #111; background: #fff; }
+
+/* Retired cars */
+#order li.out { opacity: .45; filter: grayscale(.6); }
+#order li.out .pitbadge { color: #ff6b66; font-weight: 700; }
+
+/* Tyres style.css may not know about */
+.chip-INTERMEDIATE { background: #3fcf6e; color: #06210f; }
+.chip-WET { background: #4b8bff; color: #fff; }
+
+/* Strip: coloured underline for safety car (yellow), virtual safety car (blue), red flag (red) */
+.tick.st-SC { box-shadow: 0 4px 0 #ffd23f; }
+.tick.st-VSC { box-shadow: 0 4px 0 #4b8bff; }
+.tick.st-RED { box-shadow: 0 4px 0 #ff3b36; }
+
+/* Panel sentences about safety cars, red flags and retirements */
+.item.status { border-left: 4px solid #ffd23f; padding-left: 10px; }
+.item.status-VSC { border-left-color: #4b8bff; }
+.item.status-RED { border-left-color: #ff3b36; }
+.item.retire { border-left: 4px solid #ff6b66; padding-left: 10px; }
+
+.finish .facts li.muted { opacity: .75; font-size: .92em; }
+
+/* ---------- Background ----------
+   A dark track-night backdrop: carbon-fibre weave, faint speed lines and two soft glows.
+   The top-left glow is the winner's team colour (set from app.js), and it turns
+   yellow for a safety car lap, blue for a virtual safety car lap and red for a red flag lap. */
+
+@property --glow { syntax: "<color>"; inherits: true; initial-value: rgba(255, 59, 54, .2); }
+
+:root { --accent: #ff3b36; }
+html { background: #060912; }
+body {
+  background: transparent;
+  --glow: color-mix(in srgb, var(--accent) 26%, transparent);
+  transition: --glow .9s ease;
+}
+body[data-status="SC"] { --glow: rgba(255, 210, 63, .28); }
+body[data-status="VSC"] { --glow: rgba(75, 139, 255, .28); }
+body[data-status="RED"] { --glow: rgba(255, 59, 54, .38); }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 620px at 6% -8%, var(--glow), transparent 62%),
+    radial-gradient(820px 600px at 102% 108%, rgba(75, 139, 255, .16), transparent 62%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, .03) 0 2px, transparent 2px 26px),
+    linear-gradient(45deg, rgba(255, 255, 255, .035) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, .035) 75%) 0 0 / 8px 8px,
+    linear-gradient(45deg, rgba(255, 255, 255, .035) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, .035) 75%) 4px 4px / 8px 8px,
+    linear-gradient(180deg, #0b1020, #060912);
+}
+
+/* Chequered flag strip across the very top of the page */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 10px;
+  z-index: 5;
+  pointer-events: none;
+  background: conic-gradient(#f2f4f8 25%, #10141f 0 50%, #f2f4f8 0 75%, #10141f 0) 0 0 / 20px 20px;
+  opacity: .9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+}
