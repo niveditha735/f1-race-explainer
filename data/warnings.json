@@ -1,0 +1,509 @@
+{
+ "Bahrain Grand Prix": [],
+ "Saudi Arabian Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Tracking order at the finish differs from official result at places [11, 12, 14, 15]; used the official result"
+  }
+ ],
+ "Australian Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Pit driver 3 lap 5: lap number is the out-lap; counted on lap 4"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 23 lap 6: lap number is the out-lap; counted on lap 5"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 24 lap 6: lap number is the out-lap; counted on lap 5"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 44 lap 7: lap number is the out-lap; counted on lap 6"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 20 lap 7: lap number is the out-lap; counted on lap 6"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 63 lap 8: lap number is the out-lap; counted on lap 7"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 18 lap 8: lap number is the out-lap; counted on lap 7"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 77 lap 8: lap number is the out-lap; counted on lap 7"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 16 lap 9: lap number is the out-lap; counted on lap 8"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 81 lap 9: lap number is the out-lap; counted on lap 8"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 22 lap 9: lap number is the out-lap; counted on lap 8"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 31 lap 9: lap number is the out-lap; counted on lap 8"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 4 lap 14: lap number is the out-lap; counted on lap 13"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 11 lap 14: lap number is the out-lap; counted on lap 13"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 55 lap 16: lap number is the out-lap; counted on lap 15"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 31 lap 16: lap number is the out-lap; counted on lap 15"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 14 lap 17: lap number is the out-lap; counted on lap 16"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 27 lap 17: lap number is the out-lap; counted on lap 16"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 10 lap 17: lap number is the out-lap; counted on lap 16"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 23 lap 27: lap number is the out-lap; counted on lap 26"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 3 lap 29: lap number is the out-lap; counted on lap 28"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 20 lap 33: lap number is the out-lap; counted on lap 32"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 16 lap 34: lap number is the out-lap; counted on lap 33"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 11 lap 35: lap number is the out-lap; counted on lap 34"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 27 lap 35: lap number is the out-lap; counted on lap 34"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 24 lap 35: lap number is the out-lap; counted on lap 34"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 22 lap 36: lap number is the out-lap; counted on lap 35"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 77 lap 36: lap number is the out-lap; counted on lap 35"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 18 lap 37: lap number is the out-lap; counted on lap 36"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 81 lap 39: lap number is the out-lap; counted on lap 38"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 4 lap 40: lap number is the out-lap; counted on lap 39"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 55 lap 41: lap number is the out-lap; counted on lap 40"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 14 lap 41: lap number is the out-lap; counted on lap 40"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 10 lap 41: lap number is the out-lap; counted on lap 40"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 31 lap 42: lap number is the out-lap; counted on lap 41"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 63 lap 45: lap number is the out-lap; counted on lap 44"
+  },
+  {
+   "level": "info",
+   "msg": "Tracking order at the finish differs from official result at places [6, 7, 8]; used the official result"
+  }
+ ],
+ "Japanese Grand Prix": [],
+ "Chinese Grand Prix": [
+  {
+   "level": "info",
+   "msg": "VSC period starting lap 22 had no end message; ended at lap 23 by: SAFETY CAR DEPLOYED"
+  },
+  {
+   "level": "info",
+   "msg": "Tracking order at the finish differs from official result at places [15, 16]; used the official result"
+  }
+ ],
+ "Miami Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Tracking order at the finish differs from official result at places [4, 5, 13, 15, 16, 17, 18, 19]; used the official result"
+  }
+ ],
+ "Emilia Romagna Grand Prix": [],
+ "Monaco Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Pit driver 16 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 81 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 55 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 4 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 63 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 1 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 44 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 22 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 23 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 10 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 18 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 3 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 14 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 2 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 77 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 24 lap 1: lap number is the out-lap; counted on lap 1"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 77 lap 15: lap number is the out-lap; counted on lap 14"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 18 lap 42: lap number is the out-lap; counted on lap 41"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 18 lap 48: lap number is the out-lap; counted on lap 47"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 44 lap 51: lap number is the out-lap; counted on lap 50"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 1 lap 52: lap number is the out-lap; counted on lap 51"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 2 lap 57: lap number is the out-lap; counted on lap 56"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 24 lap 70: lap number is the out-lap; counted on lap 69"
+  }
+ ],
+ "Canadian Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Pit driver 20 lap 7: lap number is the out-lap; counted on lap 6"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 27 lap 12: lap number is the out-lap; counted on lap 11"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 24 lap 24: lap number is the out-lap; counted on lap 23"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 1 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 63 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 81 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 44 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 14 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 18 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 23 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 16 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 55 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 20 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 10 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 11 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 27 lap 25: lap number is the out-lap; counted on lap 24"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 4 lap 26: lap number is the out-lap; counted on lap 25"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 3 lap 26: lap number is the out-lap; counted on lap 25"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 16 lap 28: lap number is the out-lap; counted on lap 27"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 16 lap 31: lap number is the out-lap; counted on lap 30"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 10 lap 40: lap number is the out-lap; counted on lap 39"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 20 lap 41: lap number is the out-lap; counted on lap 40"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 77 lap 42: lap number is the out-lap; counted on lap 41"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 44 lap 43: lap number is the out-lap; counted on lap 42"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 3 lap 43: lap number is the out-lap; counted on lap 42"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 55 lap 43: lap number is the out-lap; counted on lap 42"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 11 lap 43: lap number is the out-lap; counted on lap 42"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 81 lap 44: lap number is the out-lap; counted on lap 43"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 14 lap 44: lap number is the out-lap; counted on lap 43"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 22 lap 44: lap number is the out-lap; counted on lap 43"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 18 lap 44: lap number is the out-lap; counted on lap 43"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 31 lap 44: lap number is the out-lap; counted on lap 43"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 23 lap 44: lap number is the out-lap; counted on lap 43"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 27 lap 44: lap number is the out-lap; counted on lap 43"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 1 lap 45: lap number is the out-lap; counted on lap 44"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 24 lap 44: lap number is the out-lap; counted on lap 43"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 4 lap 47: lap number is the out-lap; counted on lap 46"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 24 lap 52: lap number is the out-lap; counted on lap 51"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 63 lap 54: lap number is the out-lap; counted on lap 53"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 44 lap 54: lap number is the out-lap; counted on lap 53"
+  },
+  {
+   "level": "info",
+   "msg": "Pit driver 20 lap 54: lap number is the out-lap; counted on lap 53"
+  }
+ ],
+ "Spanish Grand Prix": [],
+ "Austrian Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Tracking order at the finish differs from official result at places [14, 15]; used the official result"
+  }
+ ],
+ "British Grand Prix": [],
+ "Hungarian Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Lap 31: duplicate positions among running cars"
+  }
+ ],
+ "Belgian Grand Prix": [
+  {
+   "level": "warn",
+   "msg": "Stint changes vs pit rows differ: car 3: 3 vs 2, car 14: 2 vs 1, car 18: 2 vs 1, car 22: 2 vs 1"
+  }
+ ],
+ "Dutch Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Tracking order at the finish differs from official result at places [12, 13]; used the official result"
+  }
+ ],
+ "Italian Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Tracking order at the finish differs from official result at places [9, 10, 12, 13]; used the official result"
+  }
+ ],
+ "Azerbaijan Grand Prix": [],
+ "Singapore Grand Prix": [],
+ "United States Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Tracking order at the finish differs from official result at places [3, 4]; used the official result"
+  }
+ ],
+ "Mexico City Grand Prix": [],
+ "S\u00e3o Paulo Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Tracking order at the finish differs from official result at places [7, 8]; used the official result"
+  }
+ ],
+ "Las Vegas Grand Prix": [],
+ "Qatar Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Driver 31 stint 1: tyre compound unknown"
+  },
+  {
+   "level": "info",
+   "msg": "Driver 43 stint 1: tyre compound unknown"
+  },
+  {
+   "level": "warn",
+   "msg": "Stint changes vs pit rows differ: car 31: 1 vs 0, car 43: 1 vs 0"
+  },
+  {
+   "level": "info",
+   "msg": "VSC period starting lap 40 had no end message; ended at lap 40 by: SAFETY CAR DEPLOYED"
+  }
+ ],
+ "Abu Dhabi Grand Prix": [
+  {
+   "level": "info",
+   "msg": "Tracking order at the finish differs from official result at places [4, 5, 12, 13, 14]; used the official result"
+  }
+ ]
+}

@@ -1,0 +1,485 @@
+{
+ "year": 2024,
+ "races": [
+  {
+   "round": 1,
+   "name": "Bahrain Grand Prix 2024",
+   "file": "data/01-bahrain-grand-prix.json",
+   "country": "Bahrain",
+   "circuit": "Sakhir",
+   "date": "2024-03-02",
+   "total_laps": 57,
+   "winner": {
+    "code": "VER",
+    "name": "Max VERSTAPPEN",
+    "team": "Red Bull Racing",
+    "colour": "3671c6"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 0,
+   "warnings": 0
+  },
+  {
+   "round": 2,
+   "name": "Saudi Arabian Grand Prix 2024",
+   "file": "data/02-saudi-arabian-grand-prix.json",
+   "country": "Saudi Arabia",
+   "circuit": "Jeddah",
+   "date": "2024-03-09",
+   "total_laps": 50,
+   "winner": {
+    "code": "VER",
+    "name": "Max VERSTAPPEN",
+    "team": "Red Bull Racing",
+    "colour": "3671c6"
+   },
+   "safety_cars": 1,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 2,
+   "warnings": 0
+  },
+  {
+   "round": 3,
+   "name": "Australian Grand Prix 2024",
+   "file": "data/03-australian-grand-prix.json",
+   "country": "Australia",
+   "circuit": "Melbourne",
+   "date": "2024-03-24",
+   "total_laps": 58,
+   "winner": {
+    "code": "SAI",
+    "name": "Carlos SAINZ",
+    "team": "Ferrari",
+    "colour": "E80020"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 2,
+   "red_flags": 0,
+   "retirements": 3,
+   "warnings": 0
+  },
+  {
+   "round": 4,
+   "name": "Japanese Grand Prix 2024",
+   "file": "data/04-japanese-grand-prix.json",
+   "country": "Japan",
+   "circuit": "Suzuka",
+   "date": "2024-04-07",
+   "total_laps": 53,
+   "winner": {
+    "code": "VER",
+    "name": "Max VERSTAPPEN",
+    "team": "Red Bull Racing",
+    "colour": "3671C6"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 1,
+   "retirements": 3,
+   "warnings": 0
+  },
+  {
+   "round": 5,
+   "name": "Chinese Grand Prix 2024",
+   "file": "data/05-chinese-grand-prix.json",
+   "country": "China",
+   "circuit": "Shanghai",
+   "date": "2024-04-21",
+   "total_laps": 56,
+   "winner": {
+    "code": "VER",
+    "name": "Max VERSTAPPEN",
+    "team": "Red Bull Racing",
+    "colour": "3671C6"
+   },
+   "safety_cars": 2,
+   "virtual_safety_cars": 1,
+   "red_flags": 0,
+   "retirements": 3,
+   "warnings": 0
+  },
+  {
+   "round": 6,
+   "name": "Miami Grand Prix 2024",
+   "file": "data/06-miami-grand-prix.json",
+   "country": "United States",
+   "circuit": "Miami",
+   "date": "2024-05-05",
+   "total_laps": 57,
+   "winner": {
+    "code": "NOR",
+    "name": "Lando NORRIS",
+    "team": "McLaren",
+    "colour": "FF8000"
+   },
+   "safety_cars": 1,
+   "virtual_safety_cars": 1,
+   "red_flags": 0,
+   "retirements": 1,
+   "warnings": 0
+  },
+  {
+   "round": 7,
+   "name": "Emilia Romagna Grand Prix 2024",
+   "file": "data/07-emilia-romagna-grand-prix.json",
+   "country": "Italy",
+   "circuit": "Imola",
+   "date": "2024-05-19",
+   "total_laps": 63,
+   "winner": {
+    "code": "VER",
+    "name": "Max VERSTAPPEN",
+    "team": "Red Bull Racing",
+    "colour": "3671C6"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 1,
+   "warnings": 0
+  },
+  {
+   "round": 8,
+   "name": "Monaco Grand Prix 2024",
+   "file": "data/08-monaco-grand-prix.json",
+   "country": "Monaco",
+   "circuit": "Monte Carlo",
+   "date": "2024-05-26",
+   "total_laps": 78,
+   "winner": {
+    "code": "LEC",
+    "name": "Charles LECLERC",
+    "team": "Ferrari",
+    "colour": "E80020"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 1,
+   "retirements": 4,
+   "warnings": 0
+  },
+  {
+   "round": 9,
+   "name": "Canadian Grand Prix 2024",
+   "file": "data/09-canadian-grand-prix.json",
+   "country": "Canada",
+   "circuit": "Montreal",
+   "date": "2024-06-09",
+   "total_laps": 70,
+   "winner": {
+    "code": "VER",
+    "name": "Max VERSTAPPEN",
+    "team": "Red Bull Racing",
+    "colour": "3671C6"
+   },
+   "safety_cars": 2,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 5,
+   "warnings": 0
+  },
+  {
+   "round": 10,
+   "name": "Spanish Grand Prix 2024",
+   "file": "data/10-spanish-grand-prix.json",
+   "country": "Spain",
+   "circuit": "Catalunya",
+   "date": "2024-06-23",
+   "total_laps": 66,
+   "winner": {
+    "code": "VER",
+    "name": "Max VERSTAPPEN",
+    "team": "Red Bull Racing",
+    "colour": "3671C6"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 0,
+   "warnings": 0
+  },
+  {
+   "round": 11,
+   "name": "Austrian Grand Prix 2024",
+   "file": "data/11-austrian-grand-prix.json",
+   "country": "Austria",
+   "circuit": "Spielberg",
+   "date": "2024-06-30",
+   "total_laps": 71,
+   "winner": {
+    "code": "RUS",
+    "name": "George RUSSELL",
+    "team": "Mercedes",
+    "colour": "27F4D2"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 1,
+   "red_flags": 0,
+   "retirements": 0,
+   "warnings": 0
+  },
+  {
+   "round": 12,
+   "name": "British Grand Prix 2024",
+   "file": "data/12-british-grand-prix.json",
+   "country": "United Kingdom",
+   "circuit": "Silverstone",
+   "date": "2024-07-07",
+   "total_laps": 52,
+   "winner": {
+    "code": "HAM",
+    "name": "Lewis HAMILTON",
+    "team": "Mercedes",
+    "colour": "27F4D2"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 1,
+   "warnings": 0
+  },
+  {
+   "round": 13,
+   "name": "Hungarian Grand Prix 2024",
+   "file": "data/13-hungarian-grand-prix.json",
+   "country": "Hungary",
+   "circuit": "Hungaroring",
+   "date": "2024-07-21",
+   "total_laps": 70,
+   "winner": {
+    "code": "PIA",
+    "name": "Oscar PIASTRI",
+    "team": "McLaren",
+    "colour": "FF8000"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 1,
+   "warnings": 0
+  },
+  {
+   "round": 14,
+   "name": "Belgian Grand Prix 2024",
+   "file": "data/14-belgian-grand-prix.json",
+   "country": "Belgium",
+   "circuit": "Spa-Francorchamps",
+   "date": "2024-07-28",
+   "total_laps": 44,
+   "winner": {
+    "code": "HAM",
+    "name": "Lewis HAMILTON",
+    "team": "Mercedes",
+    "colour": "27F4D2"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 1,
+   "warnings": 1
+  },
+  {
+   "round": 15,
+   "name": "Dutch Grand Prix 2024",
+   "file": "data/15-dutch-grand-prix.json",
+   "country": "Netherlands",
+   "circuit": "Zandvoort",
+   "date": "2024-08-25",
+   "total_laps": 72,
+   "winner": {
+    "code": "NOR",
+    "name": "Lando NORRIS",
+    "team": "McLaren",
+    "colour": "FF8000"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 0,
+   "warnings": 0
+  },
+  {
+   "round": 16,
+   "name": "Italian Grand Prix 2024",
+   "file": "data/16-italian-grand-prix.json",
+   "country": "Italy",
+   "circuit": "Monza",
+   "date": "2024-09-01",
+   "total_laps": 53,
+   "winner": {
+    "code": "LEC",
+    "name": "Charles LECLERC",
+    "team": "Ferrari",
+    "colour": "E80020"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 1,
+   "warnings": 0
+  },
+  {
+   "round": 17,
+   "name": "Azerbaijan Grand Prix 2024",
+   "file": "data/17-azerbaijan-grand-prix.json",
+   "country": "Azerbaijan",
+   "circuit": "Baku",
+   "date": "2024-09-15",
+   "total_laps": 51,
+   "winner": {
+    "code": "PIA",
+    "name": "Oscar PIASTRI",
+    "team": "McLaren",
+    "colour": "FF8000"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 1,
+   "red_flags": 0,
+   "retirements": 4,
+   "warnings": 0
+  },
+  {
+   "round": 18,
+   "name": "Singapore Grand Prix 2024",
+   "file": "data/18-singapore-grand-prix.json",
+   "country": "Singapore",
+   "circuit": "Singapore",
+   "date": "2024-09-22",
+   "total_laps": 62,
+   "winner": {
+    "code": "NOR",
+    "name": "Lando NORRIS",
+    "team": "McLaren",
+    "colour": "FF8000"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 2,
+   "warnings": 0
+  },
+  {
+   "round": 19,
+   "name": "United States Grand Prix 2024",
+   "file": "data/19-united-states-grand-prix.json",
+   "country": "United States",
+   "circuit": "Austin",
+   "date": "2024-10-20",
+   "total_laps": 56,
+   "winner": {
+    "code": "LEC",
+    "name": "Charles LECLERC",
+    "team": "Ferrari",
+    "colour": "E80020"
+   },
+   "safety_cars": 1,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 1,
+   "warnings": 0
+  },
+  {
+   "round": 20,
+   "name": "Mexico City Grand Prix 2024",
+   "file": "data/20-mexico-city-grand-prix.json",
+   "country": "Mexico",
+   "circuit": "Mexico City",
+   "date": "2024-10-27",
+   "total_laps": 71,
+   "winner": {
+    "code": "SAI",
+    "name": "Carlos SAINZ",
+    "team": "Ferrari",
+    "colour": "E80020"
+   },
+   "safety_cars": 1,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 3,
+   "warnings": 0
+  },
+  {
+   "round": 21,
+   "name": "S\u00e3o Paulo Grand Prix 2024",
+   "file": "data/21-sao-paulo-grand-prix.json",
+   "country": "Brazil",
+   "circuit": "Interlagos",
+   "date": "2024-11-03",
+   "total_laps": 69,
+   "winner": {
+    "code": "VER",
+    "name": "Max VERSTAPPEN",
+    "team": "Red Bull Racing",
+    "colour": "3671C6"
+   },
+   "safety_cars": 2,
+   "virtual_safety_cars": 1,
+   "red_flags": 1,
+   "retirements": 2,
+   "warnings": 0
+  },
+  {
+   "round": 22,
+   "name": "Las Vegas Grand Prix 2024",
+   "file": "data/22-las-vegas-grand-prix.json",
+   "country": "United States",
+   "circuit": "Las Vegas",
+   "date": "2024-11-24",
+   "total_laps": 50,
+   "winner": {
+    "code": "RUS",
+    "name": "George RUSSELL",
+    "team": "Mercedes",
+    "colour": "27F4D2"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 0,
+   "red_flags": 0,
+   "retirements": 2,
+   "warnings": 0
+  },
+  {
+   "round": 23,
+   "name": "Qatar Grand Prix 2024",
+   "file": "data/23-qatar-grand-prix.json",
+   "country": "Qatar",
+   "circuit": "Lusail",
+   "date": "2024-12-01",
+   "total_laps": 57,
+   "winner": {
+    "code": "VER",
+    "name": "Max VERSTAPPEN",
+    "team": "Red Bull Racing",
+    "colour": "3671C6"
+   },
+   "safety_cars": 3,
+   "virtual_safety_cars": 1,
+   "red_flags": 0,
+   "retirements": 5,
+   "warnings": 1
+  },
+  {
+   "round": 24,
+   "name": "Abu Dhabi Grand Prix 2024",
+   "file": "data/24-abu-dhabi-grand-prix.json",
+   "country": "United Arab Emirates",
+   "circuit": "Yas Marina Circuit",
+   "date": "2024-12-08",
+   "total_laps": 58,
+   "winner": {
+    "code": "NOR",
+    "name": "Lando NORRIS",
+    "team": "McLaren",
+    "colour": "FF8000"
+   },
+   "safety_cars": 0,
+   "virtual_safety_cars": 1,
+   "red_flags": 0,
+   "retirements": 4,
+   "warnings": 0
+  }
+ ]
+}
