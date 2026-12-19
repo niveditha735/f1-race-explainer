@@ -271,7 +271,7 @@ function buildRows() {
     rowEls[drv] = { li, pos, delta, tyre, pit };
     return li;
   });
-  $("order").style.height = `calc(${rows.length} * var(--row-h))`;
+  $("order").style.height = `calc(${rows.length} * var(--row-h, 38px))`;
   $("order").replaceChildren(...rows);
 }
 
@@ -286,7 +286,7 @@ function renderOrder(lap) {
     const r = rowEls[drv];
     if (!r) return;
     const isOut = gone.has(drv);
-    r.li.style.transform = `translateY(calc(${i} * var(--row-h)))`;
+    r.li.style.transform = `translateY(calc(${i} * var(--row-h, 38px)))`;
     r.li.classList.toggle("pitted", !!pitters[drv]);
     r.li.classList.toggle("out", isOut);
     r.pos.textContent = i + 1;
