@@ -1,4 +1,4 @@
-\/* F1 Race Explainer: main stylesheet. picker.css (loaded after) adds the background and the newer race states. */
+/* F1 Race Explainer: main stylesheet. picker.css (loaded after) adds the background and the newer race states. */
 
 :root {
   --bg: #0c1220;
@@ -17,10 +17,10 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+html { background: var(--bg, #0c1220); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  color: var(--text);
+  color: var(--text, #e9ecf2);
   font-family: "Barlow Semi Condensed", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 17px;
   line-height: 1.4;
@@ -44,16 +44,16 @@ body {
   text-transform: uppercase;
   line-height: 1;
 }
-#race-name { margin: 6px 0 0; font-size: 19px; font-weight: 600; color: var(--muted); }
+#race-name { margin: 6px 0 0; font-size: 19px; font-weight: 600; color: var(--muted, #9aa6bd); }
 .lapnum { text-align: right; line-height: .9; white-space: nowrap; }
 #lap-big { display: block; font-size: clamp(46px, 11vw, 84px); font-weight: 800; font-variant-numeric: tabular-nums; }
-#lap-of { display: block; margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--muted); }
+#lap-of { display: block; margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--muted, #9aa6bd); }
 
 /* ---------- Layout ---------- */
 main {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 6px 18px calc(var(--bar-h) + 40px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 18px calc(var(--bar-h, 116px) + 40px + env(safe-area-inset-bottom, 0px));
 }
 .columns { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
 @media (min-width: 860px) {
@@ -62,8 +62,8 @@ main {
 }
 
 .tower, .panel {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--card, rgba(16, 24, 42, .78));
+  border: 1px solid var(--line, rgba(255, 255, 255, .09));
   border-radius: 16px;
   padding: 14px 14px 12px;
   backdrop-filter: blur(6px);
@@ -76,7 +76,7 @@ main {
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--muted, #9aa6bd);
 }
 
 /* ---------- Running order (rows are absolutely placed and slide with transform) ---------- */
@@ -84,7 +84,7 @@ main {
 #order li {
   position: absolute;
   left: 0; right: 0; top: 0;
-  height: calc(var(--row-h) - 4px);
+  height: calc(var(--row-h, 38px) - 4px);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -97,12 +97,12 @@ main {
 #order .pos { width: 26px; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
 #order .team { width: 5px; height: 62%; border-radius: 3px; flex: none; }
 #order .code { width: 44px; font-weight: 800; letter-spacing: .03em; }
-#order .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 15px; }
+#order .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted, #9aa6bd); font-size: 15px; }
 #order .delta { width: 38px; text-align: right; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
-#order .delta.up { color: var(--green); }
-#order .delta.down { color: var(--red); }
+#order .delta.up { color: var(--green, #3fcf6e); }
+#order .delta.down { color: var(--red, #ff3b36); }
 #order .tyre { flex: none; }
-#order .pitbadge { width: 64px; text-align: right; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--gold); }
+#order .pitbadge { width: 64px; text-align: right; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--gold, #ffd23f); }
 
 .chip {
   display: inline-flex; align-items: center; justify-content: center;
@@ -128,18 +128,18 @@ main {
   line-height: 1.45;
 }
 .item.lead { font-size: 20px; font-weight: 700; background: rgba(255, 255, 255, .08); }
-.item.pit { border-left: 4px solid var(--blue); }
-.item.event { border-left: 4px solid var(--gold); }
-.item.event .label { font-weight: 800; color: var(--gold); }
-.item.muted { background: none; padding-left: 2px; padding-right: 2px; color: var(--muted); font-size: 15px; }
+.item.pit { border-left: 4px solid var(--blue, #4b8bff); }
+.item.event { border-left: 4px solid var(--gold, #ffd23f); }
+.item.event .label { font-weight: 800; color: var(--gold, #ffd23f); }
+.item.muted { background: none; padding-left: 2px; padding-right: 2px; color: var(--muted, #9aa6bd); font-size: 15px; }
 .item.error, p.error { color: #ff8a85; padding: 10px 12px; }
 
-.minor { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--muted); cursor: pointer; }
-.minor input { accent-color: var(--red); width: 16px; height: 16px; }
+.minor { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--muted, #9aa6bd); cursor: pointer; }
+.minor input { accent-color: var(--red, #ff3b36); width: 16px; height: 16px; }
 
-.legend { margin: 12px 2px 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.legend { margin: 12px 2px 0; font-size: 14px; line-height: 1.5; color: var(--muted, #9aa6bd); }
 .legend.wide { margin-top: 18px; }
-footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--muted); opacity: .8; }
+footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--muted, #9aa6bd); opacity: .8; }
 
 /* ---------- Glossary tooltips ---------- */
 .term {
@@ -163,7 +163,7 @@ footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--mut
   background: #1b2540;
   border: 1px solid rgba(255, 255, 255, .18);
   box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
-  color: var(--text);
+  color: var(--text, #e9ecf2);
   font-size: 14px; font-weight: 400; line-height: 1.4; text-transform: none; letter-spacing: 0;
   text-align: left;
 }
@@ -175,7 +175,7 @@ footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--mut
   left: 0; right: 0; bottom: 0;
   z-index: 10;
   background: rgba(8, 12, 22, .93);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line, rgba(255, 255, 255, .09));
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -196,7 +196,7 @@ footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--mut
 }
 .tick.done { background: rgba(255, 255, 255, .42); }
 .tick.has-pit { background: rgba(75, 139, 255, .55); }
-.tick.done.has-pit { background: var(--blue); }
+.tick.done.has-pit { background: var(--blue, #4b8bff); }
 .tick.has-event::after {
   content: "";
   position: absolute;
@@ -204,24 +204,24 @@ footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--mut
   width: 4px; height: 4px;
   margin-left: -2px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--gold, #ffd23f);
 }
-.tick.on { background: var(--red); min-height: 100%; }
+.tick.on { background: var(--red, #ff3b36); min-height: 100%; }
 
 .controls { display: flex; align-items: center; gap: 10px; }
 .controls button {
   height: 42px; min-width: 42px; padding: 0 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line, rgba(255, 255, 255, .09));
   border-radius: 11px;
   background: rgba(255, 255, 255, .09);
-  color: var(--text);
+  color: var(--text, #e9ecf2);
   font: inherit; font-size: 22px; font-weight: 800;
   cursor: pointer;
 }
 .controls button:hover { background: rgba(255, 255, 255, .16); }
-#play { min-width: 92px; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; background: var(--red); border-color: transparent; }
+#play { min-width: 92px; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; background: var(--red, #ff3b36); border-color: transparent; }
 #play:hover { background: #ff544f; }
-#slider { flex: 1; min-width: 0; height: 28px; accent-color: var(--red); cursor: pointer; }
+#slider { flex: 1; min-width: 0; height: 28px; accent-color: var(--red, #ff3b36); cursor: pointer; }
 
 /* ---------- Finish banner ---------- */
 .finish {
@@ -229,13 +229,13 @@ footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--mut
   margin: 4px 0 18px;
   padding: 18px 18px 16px;
   border-radius: 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line, rgba(255, 255, 255, .09));
   border-top: 10px solid var(--team);
   background: linear-gradient(135deg, color-mix(in srgb, var(--team) 22%, rgba(16, 24, 42, .9)), rgba(16, 24, 42, .9) 60%);
   box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
 }
 .finish h2 { font-size: clamp(26px, 5vw, 38px); font-weight: 800; line-height: 1.08; }
-.finish .sub { margin: 6px 0 14px; color: var(--muted); font-size: 17px; }
+.finish .sub { margin: 6px 0 14px; color: var(--muted, #9aa6bd); font-size: 17px; }
 .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .podium > div {
   padding: 10px 12px;
@@ -244,9 +244,9 @@ footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--mut
   background: rgba(255, 255, 255, .07);
   min-width: 0;
 }
-.p-pos { font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--muted); }
+.p-pos { font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--muted, #9aa6bd); }
 .p-code { font-size: clamp(24px, 5vw, 34px); font-weight: 800; line-height: 1.05; }
-.p-name { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-name { font-size: 14px; color: var(--muted, #9aa6bd); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .facts { margin: 14px 0; padding-left: 20px; }
 .facts li { margin: 5px 0; }
 .finish button {
@@ -287,12 +287,12 @@ footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--mut
   }
   .tabs button {
     flex: 1; height: 44px;
-    border: 1px solid var(--line); border-radius: 11px;
-    background: rgba(255, 255, 255, .07); color: var(--muted);
+    border: 1px solid var(--line, rgba(255, 255, 255, .09)); border-radius: 11px;
+    background: rgba(255, 255, 255, .07); color: var(--muted, #9aa6bd);
     font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .02em;
     cursor: pointer;
   }
-  .tabs button.on { background: var(--red); border-color: transparent; color: #fff; }
+  .tabs button.on { background: var(--red, #ff3b36); border-color: transparent; color: #fff; }
   .columns[data-tab="order"] .panel { display: none; }
   .columns[data-tab="panel"] .tower { display: none; }
 }
