@@ -96,6 +96,10 @@ let season = null; // data/index.json
 let timer = null;
 let loadToken = 0;
 const cache = {}; // file -> parsed race
+let followed = null; // driver number being followed
+let derived = null; // stints and retirement laps worked out from the race file
+let charts = {};
+let moments = [];
 
 const $ = (id) => document.getElementById(id);
 
@@ -261,6 +265,13 @@ function buildRows() {
   Object.keys(rowEls).forEach((k) => delete rowEls[k]);
   const rows = data.laps[0].order.map((drv) => {
     const li = el("li");
+    li.tabIndex = 0;
+    li.title = "Tap to follow " + fullName(drv);
+    li.style.setProperty("--fc", "#" + (driver(drv).colour || "ffffff"));
+    li.addEventListener("click", () => toggleFollow(drv));
+    li.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFollow(drv); }
+    });
     const pos = el("span", "pos");
     const team = el("span", "team");
     team.style.background = "#" + (driver(drv).colour || "888888");
@@ -289,6 +300,7 @@ function renderOrder(lap) {
     r.li.style.transform = `translateY(calc(${i} * var(--row-h, 38px)))`;
     r.li.classList.toggle("pitted", !!pitters[drv]);
     r.li.classList.toggle("out", isOut);
+    r.li.classList.toggle("followed", isFollowed(drv));
     r.pos.textContent = i + 1;
     const d = isOut ? 0 : changes[drv];
     r.delta.className = "delta " + (d > 0 ? "up" : d < 0 ? "down" : "");
@@ -456,6 +468,7 @@ function renderPanel(lap) {
     }
     return p;
   });
+  if (followed != null) nodes.splice(1, 0, followCard(lap));
   $("panel").replaceChildren(...nodes);
 }
 
@@ -472,6 +485,8 @@ function render(lap) {
   });
   renderOrder(lap);
   renderPanel(lap);
+  updateCharts(lap);
+  moments.forEach((m) => m.btn.classList.toggle("now", m.lap === lap));
   document.body.dataset.status = lap === 0 ? "GREEN" : data.laps[lap].status || "GREEN"; // tints the background
 
   const atEnd = lap === total;
@@ -544,8 +559,12 @@ function showRace() {
   document.documentElement.style.setProperty("--accent", teamColour(winner));
   $("race-name").textContent = data.race.name;
   $("slider").max = data.race.total_laps;
+  followed = null;
+  derived = buildDerived();
   buildRows();
   buildStrip();
+  buildMoments();
+  buildCharts();
   render(0);
   window.scrollTo({ top: 0 });
 }
@@ -587,6 +606,298 @@ function buildPicker() {
   }));
   pick.addEventListener("change", () => { location.hash = "round-" + pick.value; });
   window.addEventListener("hashchange", showFromHash);
+}
+
+// ------------------------------------------------------------
+// 8. Following a driver, key moments and charts
+//    (everything here is counted from the race file, nothing is guessed)
+// ------------------------------------------------------------
+
+const isFollowed = (drv) => followed != null && String(followed) === String(drv);
+
+function toggleFollow(drv) {
+  followed = isFollowed(drv) ? null : drv;
+  render(currentLap());
+}
+
+// Tyre stints per driver and the lap each car stopped running.
+function buildDerived() {
+  const stints = {};
+  const outLap = {};
+  data.laps.forEach((l, i) => {
+    const gone = outSet(i);
+    const prevPits = i > 0 ? data.laps[i - 1].pits : [];
+    for (const drv of l.order) {
+      if (gone.has(drv)) {
+        if (outLap[drv] === undefined) outLap[drv] = i;
+        continue;
+      }
+      const t = l.tyres[String(drv)];
+      if (!t) continue;
+      const list = stints[drv] || (stints[drv] = []);
+      const last = list[list.length - 1];
+      const pittedBefore = prevPits.some((p) => String(p.driver) === String(drv));
+      const fresh = !last || t.compound !== last.compound || t.age < last.endAge ||
+        (pittedBefore && t.age !== last.endAge + 1);
+      if (fresh) list.push({ compound: t.compound, start: i, end: i, endAge: t.age });
+      else { last.end = i; last.endAge = t.age; }
+    }
+  });
+  return { stints, outLap };
+}
+
+function followCard(lap) {
+  const drv = followed;
+  const cur = data.laps[lap];
+  const card = el("div", "item follow");
+  card.style.borderLeftColor = teamColour(drv);
+
+  const head = el("div", "follow-head");
+  head.append(el("strong", "", "Following " + fullName(drv)));
+  const stop = el("button", "stop-btn", "Stop following");
+  stop.type = "button";
+  stop.addEventListener("click", () => toggleFollow(drv));
+  head.append(stop);
+  card.append(head);
+
+  const lines = [];
+  const gridPos = data.laps[0].order.indexOf(drv) + 1;
+  const outAt = derived.outLap[drv];
+  if (outSet(lap).has(drv)) {
+    lines.push(`Out of the race since lap ${outAt}.`);
+  } else {
+    const pos = cur.order.filter((d) => !outSet(lap).has(d)).indexOf(drv) + 1;
+    if (lap === 0) {
+      lines.push(`Starts the race in P${gridPos}.`);
+    } else {
+      const d = gridPos - pos;
+      const move = d > 0 ? ` That is ${plural(d, "place", "places")} up on the grid.`
+        : d < 0 ? ` That is ${plural(-d, "place", "places")} down on the grid.` : " The same as on the grid.";
+      lines.push(`P${pos} after lap ${lap}. Started in P${gridPos}.${move}`);
+    }
+    const t = cur.tyres[String(drv)];
+    if (t) lines.push(`On ${compoundInfo(t.compound).word}, ${plural(t.age, "lap", "laps")} old.`);
+  }
+  const stopLaps = [];
+  for (let l = 1; l <= lap; l++) {
+    data.laps[l].pits.forEach((p) => { if (String(p.driver) === String(drv) && !p.red_flag) stopLaps.push(l); });
+  }
+  lines.push(stopLaps.length
+    ? `Pit stops so far: ${stopLaps.length} (lap ${stopLaps.join(", lap ")}).`
+    : lap === 0 ? "" : "No pit stops yet.");
+  lines.filter(Boolean).forEach((t) => {
+    const p = el("p", "follow-line");
+    p.append(withGlossary(t));
+    card.append(p);
+  });
+  return card;
+}
+
+// Jump buttons for the moments worth looking at.
+function buildMoments() {
+  const total = data.race.total_laps;
+  const list = [{ lap: 0, label: "The grid", cls: "m-start" }];
+  const KIND = { SC: "Safety car", VSC: "Virtual safety car", RED: "Red flag" };
+  for (const p of data.periods || []) list.push({ lap: p.start_lap, label: KIND[p.kind] || "Race stopped", cls: "m-" + p.kind });
+
+  // Lead changes that last at least 3 laps (a leader pitting for a lap or two is not a real change)
+  const leaderAt = (i) => data.laps[i].order.find((d) => !outSet(i).has(d));
+  for (let i = 1; i <= total; i++) {
+    const a = leaderAt(i);
+    if (a === undefined || a === leaderAt(i - 1)) continue;
+    let held = 1;
+    while (i + held <= total && leaderAt(i + held) === a) held++;
+    if (held >= 3 || i + held > total) list.push({ lap: i, label: `${code(a)} takes the lead`, cls: "m-lead" });
+  }
+  Object.entries(derived.outLap).forEach(([drv, lap]) => {
+    if (lap > 0 && lap <= total) list.push({ lap, label: `${code(drv)} retires`, cls: "m-out" });
+  });
+  let busiest = null;
+  data.laps.forEach((l, i) => {
+    const n = l.pits.filter((p) => !p.red_flag).length;
+    if (n >= 3 && (!busiest || n > busiest.n)) busiest = { lap: i, n };
+  });
+  if (busiest) list.push({ lap: busiest.lap, label: `${busiest.n} cars pit`, cls: "m-pit" });
+  list.push({ lap: total, label: "The finish", cls: "m-end" });
+
+  list.sort((x, y) => x.lap - y.lap);
+  moments = list.map((m) => {
+    const b = el("button", "moment " + m.cls);
+    b.type = "button";
+    b.append(el("span", "m-lap", m.lap === 0 ? "Start" : "Lap " + m.lap), el("span", "m-label", m.label));
+    b.addEventListener("click", () => { stop(); render(m.lap); });
+    return { lap: m.lap, btn: b };
+  });
+  $("moments-list").replaceChildren(...moments.map((m) => m.btn));
+}
+
+const SVGNS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const TYRE_FILL = { SOFT: "#e8362f", MEDIUM: "#ffd23f", HARD: "#f2f4f8", INTERMEDIATE: "#3fcf6e", WET: "#4b8bff", UNKNOWN: "#5b6479" };
+const TYRE_INK = { SOFT: "#fff", MEDIUM: "#231c00", HARD: "#151a26", INTERMEDIATE: "#06210f", WET: "#fff", UNKNOWN: "#fff" };
+const PERIOD_FILL = { SC: "#ffd23f", VSC: "#4b8bff", RED: "#ff3b36" };
+
+function periodBands(root, X, top, bottom) {
+  for (const p of data.periods || []) {
+    const x1 = X(Math.max(0, p.start_lap - 0.5));
+    const x2 = X(Math.min(data.race.total_laps, p.end_lap + 0.5));
+    const r = svgEl("rect", { x: x1, y: top, width: Math.max(2, x2 - x1), height: bottom - top, fill: PERIOD_FILL[p.kind] || "#fff", opacity: 0.13 });
+    r.append(svgEl("title", {}, ({ SC: "Safety car", VSC: "Virtual safety car", RED: "Red flag" })[p.kind] + ", laps " + p.start_lap + " to " + p.end_lap));
+    root.append(r);
+  }
+}
+
+function lapAxis(root, X, top, bottom, total) {
+  for (let l = 0; l <= total; l += 10) {
+    root.append(
+      svgEl("line", { x1: X(l), x2: X(l), y1: top, y2: bottom, class: "grid" }),
+      svgEl("text", { x: X(l), y: top - 6, class: "axis", "text-anchor": "middle" }, l === 0 ? "Grid" : String(l))
+    );
+  }
+}
+
+function buildStrategy() {
+  const total = data.race.total_laps;
+  const rows = data.laps[total].order;
+  const W = 760, L = 46, R = 12, T = 26, RH = 20;
+  const H = T + rows.length * RH + 8;
+  const X = (lap) => L + (lap / total) * (W - L - R);
+  const root = $("strategy");
+  root.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  root.replaceChildren();
+
+  periodBands(root, X, T - 2, H - 6);
+  const hl = {};
+  rows.forEach((drv, i) => {
+    hl[drv] = svgEl("rect", { x: 0, y: T + i * RH, width: W, height: RH, fill: teamColour(drv), opacity: 0 });
+    root.append(hl[drv]);
+  });
+  lapAxis(root, X, T - 2, H - 6, total);
+
+  const labels = {};
+  rows.forEach((drv, i) => {
+    const y = T + i * RH;
+    labels[drv] = svgEl("text", { x: L - 8, y: y + RH / 2 + 4, class: "rowlabel", "text-anchor": "end" }, code(drv));
+    root.append(labels[drv]);
+    for (const st of derived.stints[drv] || []) {
+      const x1 = st.start === 0 ? X(0) : X(st.start - 0.5);
+      const x2 = X(Math.min(total, st.end + 0.5));
+      const w = Math.max(1, x2 - x1 - 1.5);
+      const r = svgEl("rect", { x: x1, y: y + 3, width: w, height: RH - 6, rx: 3, fill: TYRE_FILL[st.compound] || TYRE_FILL.UNKNOWN });
+      r.append(svgEl("title", {}, `${code(drv)}: ${compoundInfo(st.compound).word}, laps ${Math.max(1, st.start)} to ${st.end}`));
+      root.append(r);
+      if (w > 20) {
+        root.append(svgEl("text", { x: x1 + 6, y: y + RH / 2 + 3.5, class: "tyre-letter", fill: TYRE_INK[st.compound] || "#fff" }, compoundInfo(st.compound).letter));
+      }
+    }
+    if (derived.outLap[drv] > 0) {
+      root.append(svgEl("text", { x: X(derived.outLap[drv] - 0.5) + 5, y: y + RH / 2 + 4, class: "out-mark" }, "✕ out"));
+    }
+    const hit = svgEl("rect", { x: 0, y, width: W, height: RH, fill: "transparent", class: "hit" });
+    hit.append(svgEl("title", {}, "Tap to follow " + fullName(drv)));
+    hit.addEventListener("click", () => toggleFollow(drv));
+    root.append(hit);
+  });
+  const cursor = svgEl("line", { class: "cursor", y1: T - 2, y2: H - 6 });
+  root.append(cursor);
+
+  return {
+    update(lap) {
+      cursor.setAttribute("x1", X(lap));
+      cursor.setAttribute("x2", X(lap));
+      rows.forEach((drv) => {
+        hl[drv].setAttribute("opacity", isFollowed(drv) ? 0.22 : 0);
+        labels[drv].setAttribute("class", "rowlabel" + (isFollowed(drv) ? " on" : ""));
+      });
+    },
+  };
+}
+
+function buildPositions() {
+  const total = data.race.total_laps;
+  const grid = data.laps[0].order;
+  const n = grid.length;
+  const W = 760, H = 440, L = 30, R = 52, T = 26, B = 12;
+  const X = (l) => L + (l / total) * (W - L - R);
+  const Y = (p) => T + (p - 0.5) * (H - T - B) / n;
+  const root = $("positions");
+  root.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  root.replaceChildren();
+
+  periodBands(root, X, T - 2, H - B);
+  lapAxis(root, X, T - 2, H - B, total);
+  [1, 5, 10, 15, n].filter((p, i, a) => a.indexOf(p) === i).forEach((p) => {
+    root.append(
+      svgEl("line", { x1: L, x2: W - R, y1: Y(p), y2: Y(p), class: "grid" }),
+      svgEl("text", { x: L - 6, y: Y(p) + 4, class: "axis", "text-anchor": "end" }, "P" + p)
+    );
+  });
+
+  // running order for each lap, with retired cars left out
+  const running = data.laps.map((l, i) => l.order.filter((d) => !outSet(i).has(d)));
+  const seen = {};
+  const lines = {};
+  grid.forEach((drv) => {
+    const colour = teamColour(drv);
+    seen[colour] = (seen[colour] || 0) + 1;
+    const pts = [];
+    running.forEach((run, i) => {
+      const idx = run.indexOf(drv);
+      if (idx >= 0) pts.push([X(i), Y(idx + 1), i]);
+    });
+    if (!pts.length) return;
+    const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+    const dash = seen[colour] > 1 ? "5 3" : "none";
+    const path = svgEl("path", { d, fill: "none", stroke: colour, "stroke-dasharray": dash, "stroke-linejoin": "round" });
+    const hit = svgEl("path", { d, fill: "none", stroke: "transparent", "stroke-width": 12, class: "hit" });
+    hit.append(svgEl("title", {}, "Tap to follow " + fullName(drv)));
+    hit.addEventListener("click", () => toggleFollow(drv));
+    const last = pts[pts.length - 1];
+    const retired = derived.outLap[drv] > 0;
+    const label = svgEl("text", { x: last[0] + 5, y: last[1] + 4, class: "endlabel", fill: colour }, (retired ? "✕ " : "") + code(drv));
+    root.append(path, hit, label);
+    lines[drv] = { path, hit, label, pts };
+  });
+  const dot = svgEl("circle", { r: 5, fill: "#fff", stroke: "#0c1220", "stroke-width": 2, opacity: 0 });
+  const cursor = svgEl("line", { class: "cursor", y1: T - 2, y2: H - B });
+  root.append(cursor, dot);
+
+  return {
+    update(lap) {
+      cursor.setAttribute("x1", X(lap));
+      cursor.setAttribute("x2", X(lap));
+      let hasDot = false;
+      Object.keys(lines).forEach((drv) => {
+        const o = lines[drv];
+        const f = isFollowed(drv);
+        o.path.setAttribute("stroke-width", f ? 3.6 : 1.8);
+        o.path.setAttribute("opacity", f ? 1 : followed != null ? 0.22 : 0.9);
+        o.label.setAttribute("opacity", f || followed == null ? 1 : 0.3);
+        if (f) {
+          root.insertBefore(o.path, cursor);
+          root.insertBefore(o.hit, cursor);
+          root.insertBefore(o.label, cursor);
+          const pt = o.pts.find((p) => p[2] === lap);
+          if (pt) { dot.setAttribute("cx", pt[0]); dot.setAttribute("cy", pt[1]); hasDot = true; }
+        }
+      });
+      dot.setAttribute("opacity", hasDot ? 1 : 0);
+    },
+  };
+}
+
+function buildCharts() {
+  charts = { strategy: buildStrategy(), positions: buildPositions() };
+}
+
+function updateCharts(lap) {
+  if (charts.strategy) charts.strategy.update(lap);
+  if (charts.positions) charts.positions.update(lap);
 }
 
 bindControls();
