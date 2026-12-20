@@ -24,19 +24,24 @@
     <div class="lapnum" aria-hidden="true"><span id="lap-big">Grid</span><span id="lap-of"></span></div>
   </header>
 
-  <main>
+  <main data-tab="order">
     <section id="finish" class="finish" hidden aria-label="Race result"></section>
+    <section class="moments" aria-label="Key moments">
+      <h2>Key moments <span>tap to jump</span></h2>
+      <div id="moments-list"></div>
+    </section>
     <div class="tabs" role="tablist" aria-label="Choose a view">
       <button type="button" role="tab" data-tab="order" class="on" aria-selected="true">Running order</button>
-      <button type="button" role="tab" data-tab="panel" aria-selected="false">What's going on</button>
+      <button type="button" role="tab" data-tab="panel" aria-selected="false">Commentary</button>
+      <button type="button" role="tab" data-tab="charts" aria-selected="false">Charts</button>
     </div>
-    <div class="columns" data-tab="order">
+    <div class="columns">
       <section class="tower" aria-label="Running order">
         <h2>Running order</h2>
         <ol id="order"></ol>
         <p class="legend">
           Each <span class="term" tabindex="0" data-tip="The letter is the tyre type (S soft, M medium, H hard, I intermediate, W wet). The number is how many laps that set has done.">tyre chip</span>
-          shows the tyre type and its age in laps. Arrows show places gained or lost since the previous lap. A faded row marked OUT has retired.
+          shows the tyre type and its age in laps. Arrows show places gained or lost since the previous lap. A faded row marked OUT has retired. Tap a driver to follow them.
         </p>
       </section>
 
@@ -48,6 +53,19 @@
         </label>
       </section>
     </div>
+
+    <section class="charts" aria-label="Charts">
+      <div class="chart-card">
+        <h2>Tyre strategy</h2>
+        <p class="legend">One bar per driver. Each colour is a tyre set (red soft, yellow medium, white hard) and the gaps between colours are pit stops. Shaded bands are safety car, virtual safety car and red flag laps. Tap a driver to follow them.</p>
+        <div class="chart-scroll"><svg id="strategy" role="img" aria-label="Tyre strategy for every driver"></svg></div>
+      </div>
+      <div class="chart-card">
+        <h2>Positions over time</h2>
+        <p class="legend">One line per driver, in team colours (a team's second car is dashed). Higher up means further ahead. Tap a line to follow that driver.</p>
+        <div class="chart-scroll"><svg id="positions" role="img" aria-label="Race positions lap by lap"></svg></div>
+      </div>
+    </section>
 
     <p class="legend wide">
       The strip at the bottom is the whole race: taller bars are laps with more pit stops, and a dot marks a race control message.
@@ -74,7 +92,7 @@
   <script>
     /* Phone tabs: show either the running order or the commentary */
     (function () {
-      var cols = document.querySelector(".columns");
+      var cols = document.querySelector("main");
       var tabs = document.querySelectorAll(".tabs button");
       tabs.forEach(function (b) {
         b.addEventListener("click", function () {
