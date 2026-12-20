@@ -286,21 +286,79 @@ footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--mut
     background: rgba(12, 18, 32, .94);
   }
   .tabs button {
-    flex: 1; height: 44px;
-    border: 1px solid var(--line, rgba(255, 255, 255, .09)); border-radius: 11px;
+    flex: 1; height: 44px; padding: 0 4px;
+    border: 1px solid var(--line, rgba(255,255,255,.09)); border-radius: 11px;
     background: rgba(255, 255, 255, .07); color: var(--muted, #9aa6bd);
-    font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .02em;
+    font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .01em;
     cursor: pointer;
   }
   .tabs button.on { background: var(--red, #ff3b36); border-color: transparent; color: #fff; }
-  .columns[data-tab="order"] .panel { display: none; }
-  .columns[data-tab="panel"] .tower { display: none; }
+  main[data-tab="order"] .panel, main[data-tab="order"] .charts { display: none; }
+  main[data-tab="panel"] .tower, main[data-tab="panel"] .charts { display: none; }
+  main[data-tab="charts"] .columns { display: none; }
 }
 @media (max-width: 520px) {
   :root { --bar-h: 104px; }
   .strip { height: 36px; margin-bottom: 8px; }
   .item.lead { font-size: 19px; }
 }
+
+
+/* ---------- Key moments ---------- */
+.moments { margin: 0 0 14px; }
+.moments h2 { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted, #9aa6bd); }
+.moments h2 span { margin-left: 8px; font-weight: 600; letter-spacing: .04em; text-transform: none; opacity: .75; }
+#moments-list { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.moment {
+  flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  padding: 8px 12px; border-radius: 11px;
+  border: 1px solid var(--line, rgba(255,255,255,.09)); border-left: 4px solid #5b6479;
+  background: rgba(255, 255, 255, .06); color: var(--text, #e9ecf2);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.moment:hover { background: rgba(255, 255, 255, .12); }
+.moment .m-lap { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #9aa6bd); }
+.moment .m-label { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.moment.m-SC { border-left-color: #ffd23f; }
+.moment.m-VSC { border-left-color: #4b8bff; }
+.moment.m-RED { border-left-color: #ff3b36; }
+.moment.m-lead { border-left-color: #3fcf6e; }
+.moment.m-out { border-left-color: #ff6b66; }
+.moment.m-pit { border-left-color: #4b8bff; }
+.moment.now { background: rgba(255, 59, 54, .22); border-color: var(--red, #ff3b36); }
+
+/* ---------- Follow a driver ---------- */
+#order li { cursor: pointer; }
+#order li.followed { box-shadow: inset 0 0 0 2px var(--fc, #fff); background: rgba(255, 255, 255, .13); }
+.item.follow { border-left: 4px solid #fff; background: rgba(255, 255, 255, .08); }
+.follow-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.follow-line { margin: 4px 0 0; }
+.stop-btn {
+  padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25);
+  background: transparent; color: var(--text, #e9ecf2); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.stop-btn:hover { background: rgba(255, 255, 255, .12); }
+
+/* ---------- Charts ---------- */
+.charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+.chart-card {
+  min-width: 0;
+  background: var(--card, rgba(16, 24, 42, .78)); border: 1px solid var(--line, rgba(255,255,255,.09));
+  border-radius: 16px; padding: 14px 14px 12px;
+}
+.chart-card h2 { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted, #9aa6bd); }
+.chart-card .legend { margin: 0 0 10px; }
+.chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.chart-scroll svg { display: block; width: 100%; min-width: 680px; height: auto; }
+svg .axis { fill: var(--muted, #9aa6bd); font-size: 11px; font-weight: 600; }
+svg .grid { stroke: rgba(255, 255, 255, .09); stroke-width: 1; }
+svg .cursor { stroke: var(--red, #ff3b36); stroke-width: 2; pointer-events: none; }
+svg .rowlabel { fill: var(--muted, #9aa6bd); font-size: 12px; font-weight: 800; letter-spacing: .03em; }
+svg .rowlabel.on { fill: #fff; }
+svg .tyre-letter { font-size: 10px; font-weight: 800; pointer-events: none; }
+svg .out-mark { fill: #ff6b66; font-size: 11px; font-weight: 700; pointer-events: none; }
+svg .endlabel { font-size: 11px; font-weight: 800; pointer-events: none; }
+svg .hit { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   #order li { transition: none; }
