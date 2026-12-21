@@ -223,6 +223,10 @@ footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--mut
 #play:hover { background: #ff544f; }
 #slider { flex: 1; min-width: 0; height: 28px; accent-color: var(--red, #ff3b36); cursor: pointer; }
 
+#listen { min-width: 42px; font-size: 19px; }
+#listen.on { background: var(--red, #ff3b36); border-color: transparent; }
+@media (max-width: 520px) { #play { min-width: 78px; } .controls { gap: 8px; } }
+
 /* ---------- Finish banner ---------- */
 .finish {
   --team: #888;
@@ -350,6 +354,7 @@ footer { margin: 18px 2px 0; font-size: 13px; line-height: 1.5; color: var(--mut
 .chart-card .legend { margin: 0 0 10px; }
 .chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .chart-scroll svg { display: block; width: 100%; min-width: 680px; height: auto; }
+
 svg .axis { fill: var(--muted, #9aa6bd); font-size: 11px; font-weight: 600; }
 svg .grid { stroke: rgba(255, 255, 255, .09); stroke-width: 1; }
 svg .cursor { stroke: var(--red, #ff3b36); stroke-width: 2; pointer-events: none; }
