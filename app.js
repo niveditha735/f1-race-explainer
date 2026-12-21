@@ -497,6 +497,7 @@ function render(lap) {
     window.scrollTo({ top: 0, behavior: "smooth" });
     confetti();
   }
+  maybeSpeak(lap);
 }
 
 const currentLap = () => Number($("slider").value);
@@ -506,20 +507,31 @@ const currentLap = () => Number($("slider").value);
 // ------------------------------------------------------------
 
 function stop() {
-  clearInterval(timer);
+  clearTimeout(timer);
   timer = null;
+  speechDone = null;
   $("play").textContent = "Play";
+}
+
+// One step of Play. With Listen on, the next lap waits until the voice has finished.
+function tick() {
+  if (!timer) return;
+  if (currentLap() >= data.race.total_laps) { stop(); return; }
+  if (listening) {
+    speechDone = () => { if (timer) timer = setTimeout(tick, 350); };
+    render(currentLap() + 1); // render() starts the speech and calls speechDone when it ends
+  } else {
+    render(currentLap() + 1);
+    timer = setTimeout(tick, 800);
+  }
 }
 
 function togglePlay() {
   if (!data) return;
-  if (timer) { stop(); return; }
+  if (timer) { stop(); cancelSpeech(); return; }
   if (currentLap() >= data.race.total_laps) render(0);
   $("play").textContent = "Pause";
-  timer = setInterval(() => {
-    if (currentLap() >= data.race.total_laps) { stop(); return; }
-    render(currentLap() + 1);
-  }, 800);
+  timer = setTimeout(tick, listening ? 200 : 800);
 }
 
 // Wired once; they always act on whichever race is loaded.
@@ -528,6 +540,12 @@ function bindControls() {
   $("prev").addEventListener("click", () => { if (data) { stop(); render(currentLap() - 1); } });
   $("next").addEventListener("click", () => { if (data) { stop(); render(currentLap() + 1); } });
   $("play").addEventListener("click", togglePlay);
+  if ("speechSynthesis" in window) {
+    $("listen").addEventListener("click", toggleListen);
+    speechSynthesis.onvoiceschanged = () => { voice = null; };
+  } else {
+    $("listen").hidden = true;
+  }
   $("minor").addEventListener("change", () => { if (data) renderPanel(currentLap()); });
   document.addEventListener("keydown", (e) => {
     if (!data) return;
@@ -898,6 +916,136 @@ function buildCharts() {
 function updateCharts(lap) {
   if (charts.strategy) charts.strategy.update(lap);
   if (charts.positions) charts.positions.update(lap);
+}
+
+// ------------------------------------------------------------
+// 9. Listen: a spoken, broadcast-style version of each lap
+//    (built from the same race data and fixed rules; uses the voice already in the browser)
+// ------------------------------------------------------------
+
+let listening = false;
+let speechId = 0;
+let speechDone = null;
+let speakTimer = null;
+let voice = null;
+
+// "Charles LECLERC" is read as letters by some voices, so use "Charles Leclerc".
+const speakName = (n) => fullName(n).replace(/\b([A-Z])([A-Z]+)\b/g, (m, a, b) => a + b.toLowerCase());
+
+function spokenText(lap) {
+  const total = data.race.total_laps;
+  const cur = data.laps[lap];
+  const parts = [];
+  if (lap === 0) {
+    return `Welcome to the ${data.race.name}. ${speakName(cur.order[0])} starts from pole position.`;
+  }
+  if (lap === total) {
+    const top = cur.order;
+    parts.push(`Chequered flag! ${speakName(top[0])} wins the ${data.race.name}!`);
+    if (top[2] !== undefined) parts.push(`${speakName(top[1])} takes second, and ${speakName(top[2])} completes the podium.`);
+    return parts.join(" ");
+  }
+  const prev = data.laps[lap - 1];
+  const leader = cur.order.find((d) => !outSet(lap).has(d));
+  const before = prev.order.find((d) => !outSet(lap - 1).has(d));
+  const name = speakName(leader);
+  const lead = leader !== before
+    ? `${name} takes the lead!`
+    : [`${name} leads.`, `${name} still out in front.`, `${name} heads the field.`][lap % 3];
+  parts.push(`Lap ${lap} of ${total}. ${lead}`);
+
+  for (const p of data.periods || []) {
+    if (lap < p.start_lap || lap > p.end_lap) continue;
+    const first = lap === p.start_lap;
+    const last = lap === p.end_lap;
+    if (p.kind === "SC") {
+      if (first) parts.push("Safety car! The field slows down and bunches up.");
+      else if (last) parts.push("The safety car comes in. Racing restarts.");
+    } else if (p.kind === "VSC") {
+      if (first) parts.push("Virtual safety car. Everyone must slow down.");
+      else if (last) parts.push("The virtual safety car period ends.");
+    } else {
+      if (first) parts.push("Red flag! The race is stopped.");
+      else if (last) parts.push("The race restarts.");
+    }
+  }
+
+  cur.pits.slice(0, 3).forEach((p) => {
+    parts.push(p.red_flag
+      ? `${speakName(p.driver)} changes tyres under the red flag.`
+      : `${speakName(p.driver)} pits for ${compoundInfo(p.to.compound).word}.`);
+  });
+  if (cur.pits.length > 3) parts.push(`And ${cur.pits.length - 3} more cars pit.`);
+
+  const best = Object.entries(placeChanges(lap)).sort((x, y) => y[1] - x[1])[0];
+  if (best && best[1] >= 3) parts.push(`${speakName(best[0])} gains ${best[1]} places!`);
+
+  for (const e of cur.events) {
+    if (e.kind === "retirement" && e.drivers && e.drivers.length) parts.push(`${speakName(e.drivers[0])} is out of the race.`);
+  }
+  return parts.join(" ");
+}
+
+// Prefer a natural-sounding British English voice, then any English voice.
+function pickVoice() {
+  if (voice) return voice;
+  const score = (v) => (/natural|neural|online/i.test(v.name) ? 4 : 0) + (/en-GB/i.test(v.lang) ? 3 : 0) +
+    (/daniel|ryan|george|arthur|oliver|male/i.test(v.name) ? 1 : 0);
+  const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)).sort((a, b) => score(b) - score(a));
+  voice = vs[0] || null;
+  return voice;
+}
+
+function cancelSpeech() {
+  speechId++;
+  clearTimeout(speakTimer);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+// Each utterance has an id, so a cancelled one can never trigger the next lap by mistake.
+function finishSpeech(id) {
+  if (id !== speechId) return;
+  const f = speechDone;
+  speechDone = null;
+  if (f) f();
+}
+
+function maybeSpeak(lap) {
+  if (!listening || !("speechSynthesis" in window)) return;
+  cancelSpeech();
+  const id = speechId;
+  speakTimer = setTimeout(() => {
+    const text = spokenText(lap);
+    if (!text) { finishSpeech(id); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "en-GB"; }
+    u.rate = 1.08;
+    u.pitch = 1.04;
+    u.onend = () => finishSpeech(id);
+    u.onerror = () => finishSpeech(id);
+    speechSynthesis.speak(u);
+    setTimeout(() => finishSpeech(id), 2500 + text.length * 85); // some phones never report the end
+  }, 150);
+}
+
+function toggleListen() {
+  listening = !listening;
+  const b = $("listen");
+  b.classList.toggle("on", listening);
+  b.setAttribute("aria-pressed", String(listening));
+  if (!data) return;
+  if (listening) {
+    if (timer) {
+      clearTimeout(timer);
+      speechDone = () => { if (timer) timer = setTimeout(tick, 350); };
+    }
+    maybeSpeak(currentLap());
+  } else {
+    cancelSpeech();
+    speechDone = null;
+    if (timer) { clearTimeout(timer); timer = setTimeout(tick, 400); }
+  }
 }
 
 bindControls();
